@@ -9,9 +9,12 @@
     "setup:dev": "bash scripts/setup-dev.sh",
     "test": "bash scripts/test.sh",
     "lint:circom": "circomspect src/**/*.circom || true",
-    "clean": "rm -rf build/*"
+    "clean": "rm -rf build/*",
+    "test:bls": "bash scripts/test-bls.sh"
   },
   "devDependencies": {
+    "@noble/curves": "^1.9.7",
+    "@noble/hashes": "^1.8.0",
     "circom2": "^0.2.18",
     "circomlib": "^2.0.5",
     "circomlibjs": "^0.1.7",

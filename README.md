@@ -60,6 +60,14 @@ npm run setup:dev     # generate dev ptau + zkey (unsafe — testing only)
 npm run test          # run differential + negative tests (needs compile + setup:dev)
 ```
 
+## BLS12-381 demo (branch `feature/bls12-381` only)
+
+A demo port to Groth16 over BLS12-381 with Jubjub (armada-poc#674). UNSAFE demo parameters; not for `main`.
+- Spec: [`docs/BLS_PRIMITIVES.md`](docs/BLS_PRIMITIVES.md)
+- Reference implementation: `bls/js`; independent Python check: `bls/py`
+- Parameters: `bls/params/`; known-answer vectors: `bls/vectors/bls-vectors.json`
+- `npm run test:bls` runs both implementations (no circuit build needed; needs Python 3)
+
 ## Security
 
 This repo contains production-intent circuit sources. All changes require review, differential testing against reference test vectors, and formal/static analysis before any artifact is used on mainnet.
