@@ -1,0 +1,6 @@
+{"name":"bn254-wasm","arity":2,"n":50000,"hashesPerSec":15650}
+{"name":"bn254-circomlibjs","arity":2,"n":10000,"hashesPerSec":8048}
+{"name":"bls12381-ts","arity":2,"n":10000,"hashesPerSec":6116}
+{"name":"bn254-wasm","arity":3,"n":50000,"hashesPerSec":11895}
+{"name":"bn254-circomlibjs","arity":3,"n":10000,"hashesPerSec":6086}
+{"name":"bls12381-ts","arity":3,"n":10000,"hashesPerSec":3907}

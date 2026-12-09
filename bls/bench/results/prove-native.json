@@ -1,0 +1,189 @@
+{
+ "env": {
+  "node": "v22.14.0",
+  "cpu": "Apple M3",
+  "cores": 8,
+  "ramGb": 8,
+  "snarkjs": "0.7.6",
+  "runs": 5,
+  "date": "2026-12-09T16:53:48.605Z"
+ },
+ "rows": [
+  {
+   "config": "bn254-as-shipped (O1)",
+   "shape": "1x2",
+   "medianMs": 974,
+   "minMs": 963,
+   "maxMs": 1039,
+   "firstMs": 1131,
+   "peakRssMb": 587,
+   "zkeyMb": "10.4",
+   "wasmMb": "3.1"
+  },
+  {
+   "config": "bn254-as-shipped (O1)",
+   "shape": "2x2",
+   "medianMs": 1183,
+   "minMs": 1158,
+   "maxMs": 1283,
+   "firstMs": 1388,
+   "peakRssMb": 676,
+   "zkeyMb": "14.1",
+   "wasmMb": "4.1"
+  },
+  {
+   "config": "bn254-as-shipped (O1)",
+   "shape": "2x3",
+   "medianMs": 1212,
+   "minMs": 1194,
+   "maxMs": 1231,
+   "firstMs": 1330,
+   "peakRssMb": 674,
+   "zkeyMb": "14.4",
+   "wasmMb": "4.2"
+  },
+  {
+   "config": "bn254-as-shipped (O1)",
+   "shape": "8x4",
+   "medianMs": 3836,
+   "minMs": 3609,
+   "maxMs": 3882,
+   "firstMs": 3875,
+   "peakRssMb": 945,
+   "zkeyMb": "43.2",
+   "wasmMb": "5.2"
+  },
+  {
+   "config": "bls12381-as-shipped (O1)",
+   "shape": "1x2",
+   "medianMs": 1567,
+   "minMs": 1518,
+   "maxMs": 1598,
+   "firstMs": 1742,
+   "peakRssMb": 569,
+   "zkeyMb": "15.8",
+   "wasmMb": "0.9"
+  },
+  {
+   "config": "bls12381-as-shipped (O1)",
+   "shape": "2x2",
+   "medianMs": 2294,
+   "minMs": 2277,
+   "maxMs": 2477,
+   "firstMs": 2542,
+   "peakRssMb": 626,
+   "zkeyMb": "25.3",
+   "wasmMb": "0.9"
+  },
+  {
+   "config": "bls12381-as-shipped (O1)",
+   "shape": "2x3",
+   "medianMs": 2335,
+   "minMs": 2297,
+   "maxMs": 2432,
+   "firstMs": 2474,
+   "peakRssMb": 647,
+   "zkeyMb": "25.8",
+   "wasmMb": "0.9"
+  },
+  {
+   "config": "bls12381-as-shipped (O1)",
+   "shape": "8x4",
+   "medianMs": 6030,
+   "minMs": 5900,
+   "maxMs": 6074,
+   "firstMs": 6303,
+   "peakRssMb": 732,
+   "zkeyMb": "76.5",
+   "wasmMb": "1.1"
+  },
+  {
+   "config": "bn254-O2",
+   "shape": "1x2",
+   "medianMs": 667,
+   "minMs": 650,
+   "maxMs": 684,
+   "firstMs": 788,
+   "peakRssMb": 526,
+   "zkeyMb": "6.6",
+   "wasmMb": "3.1"
+  },
+  {
+   "config": "bn254-O2",
+   "shape": "2x2",
+   "medianMs": 885,
+   "minMs": 851,
+   "maxMs": 996,
+   "firstMs": 995,
+   "peakRssMb": 542,
+   "zkeyMb": "9.1",
+   "wasmMb": "4.0"
+  },
+  {
+   "config": "bn254-O2",
+   "shape": "2x3",
+   "medianMs": 889,
+   "minMs": 855,
+   "maxMs": 957,
+   "firstMs": 1010,
+   "peakRssMb": 564,
+   "zkeyMb": "9.3",
+   "wasmMb": "4.2"
+  },
+  {
+   "config": "bn254-O2",
+   "shape": "8x4",
+   "medianMs": 2512,
+   "minMs": 2460,
+   "maxMs": 2562,
+   "firstMs": 2709,
+   "peakRssMb": 756,
+   "zkeyMb": "27.1",
+   "wasmMb": "5.0"
+  },
+  {
+   "config": "bls12381-O2",
+   "shape": "1x2",
+   "medianMs": 1509,
+   "minMs": 1485,
+   "maxMs": 1668,
+   "firstMs": 1714,
+   "peakRssMb": 551,
+   "zkeyMb": "15.6",
+   "wasmMb": "0.9"
+  },
+  {
+   "config": "bls12381-O2",
+   "shape": "2x2",
+   "medianMs": 2346,
+   "minMs": 2221,
+   "maxMs": 2431,
+   "firstMs": 2485,
+   "peakRssMb": 637,
+   "zkeyMb": "25.0",
+   "wasmMb": "0.9"
+  },
+  {
+   "config": "bls12381-O2",
+   "shape": "2x3",
+   "medianMs": 2323,
+   "minMs": 2278,
+   "maxMs": 2453,
+   "firstMs": 2739,
+   "peakRssMb": 635,
+   "zkeyMb": "25.5",
+   "wasmMb": "0.9"
+  },
+  {
+   "config": "bls12381-O2",
+   "shape": "8x4",
+   "medianMs": 5968,
+   "minMs": 5881,
+   "maxMs": 6212,
+   "firstMs": 6066,
+   "peakRssMb": 753,
+   "zkeyMb": "76.0",
+   "wasmMb": "1.1"
+  }
+ ]
+}

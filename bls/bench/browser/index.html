@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- ABOUTME: Page driven by run.mjs for the desktop-browser proving benchmark (#674 M7). -->
+<!-- ABOUTME: Loads snarkjs's browser build and exposes window.bench(wasm, zkey, witness, runs). -->
+<html><head><meta charset="utf-8"><title>Armada BLS12-381 browser proving bench</title>
+<script src="/armada-circuits/node_modules/snarkjs/build/snarkjs.min.js"></script></head>
+<body><script>
+// Called by run.mjs: proves `runs` times (after one warm-up) and returns per-run wall times in ms.
+window.bench = async (wasmUrl, zkeyUrl, input, runs) => {
+  const times = [];
+  for (let i = 0; i < runs + 1; i++) {
+    const t0 = performance.now();
+    await snarkjs.groth16.fullProve(input, wasmUrl, zkeyUrl);
+    times.push(performance.now() - t0);
+  }
+  return { warmup: times[0], times: times.slice(1), threads: navigator.hardwareConcurrency, ua: navigator.userAgent };
+};
+</script></body></html>

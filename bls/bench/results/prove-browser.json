@@ -1,0 +1,73 @@
+{
+ "env": {
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "threads": 8,
+  "runs": 3
+ },
+ "rows": [
+  {
+   "config": "bn254-as-shipped (O1)",
+   "shape": "1x2",
+   "medianMs": 1056,
+   "minMs": 1051,
+   "maxMs": 1117,
+   "warmupMs": 1982
+  },
+  {
+   "config": "bn254-as-shipped (O1)",
+   "shape": "8x4",
+   "medianMs": 4194,
+   "minMs": 4003,
+   "maxMs": 4222,
+   "warmupMs": 4007
+  },
+  {
+   "config": "bls12381-as-shipped (O1)",
+   "shape": "1x2",
+   "medianMs": 1555,
+   "minMs": 1554,
+   "maxMs": 1641,
+   "warmupMs": 1664
+  },
+  {
+   "config": "bls12381-as-shipped (O1)",
+   "shape": "8x4",
+   "medianMs": 5987,
+   "minMs": 5979,
+   "maxMs": 6065,
+   "warmupMs": 6174
+  },
+  {
+   "config": "bn254-O2",
+   "shape": "1x2",
+   "medianMs": 717,
+   "minMs": 703,
+   "maxMs": 737,
+   "warmupMs": 722
+  },
+  {
+   "config": "bn254-O2",
+   "shape": "8x4",
+   "medianMs": 2528,
+   "minMs": 2509,
+   "maxMs": 2667,
+   "warmupMs": 2702
+  },
+  {
+   "config": "bls12381-O2",
+   "shape": "1x2",
+   "medianMs": 1529,
+   "minMs": 1524,
+   "maxMs": 1581,
+   "warmupMs": 1603
+  },
+  {
+   "config": "bls12381-O2",
+   "shape": "8x4",
+   "medianMs": 6056,
+   "minMs": 5888,
+   "maxMs": 6088,
+   "warmupMs": 6212
+  }
+ ]
+}
