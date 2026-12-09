@@ -41,6 +41,7 @@ for shape in "${SHAPES[@]}"; do
   mkdir -p "$outdir"
   "$CIRCOM_BIN" "$main_file" \
     --r1cs --wasm --sym \
+    --prime bls12381 \
     -o "$outdir" \
     --O1
 

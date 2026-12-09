@@ -14,8 +14,8 @@ pragma circom 2.0.0;
  * Bits are read LSB-first (bit 0 = leaf level, bit 1 = next level up, etc.)
  */
 
-include "../../node_modules/circomlib/circuits/poseidon.circom";
-include "../../node_modules/circomlib/circuits/bitify.circom";
+include "bls/poseidon.circom";
+include "bls/bitify.circom";
 
 template MerkleTreeProof(depth) {
   signal input leaf;

@@ -32,11 +32,11 @@ Circuit sources are written and compiling. Reference vectors captured. Dev trust
 
 ## Proving System
 
-- **Curve**: BN254
+- **Curve**: BN254 (`main`). On branch `feature/bls12-381` the circuits compile for **BLS12-381** instead (see below).
 - **Protocol**: Groth16
 - **Hash**: Poseidon
 - **Tree**: binary Merkle tree, depth 16
-- **Authorization**: EdDSA over BabyJubJub
+- **Authorization**: EdDSA over BabyJubJub (`main`); EdDSA over Jubjub on `feature/bls12-381`
 
 ## Circuit Shapes
 
@@ -63,10 +63,13 @@ npm run test          # run differential + negative tests (needs compile + setup
 ## BLS12-381 demo (branch `feature/bls12-381` only)
 
 A demo port to Groth16 over BLS12-381 with Jubjub (armada-poc#674). UNSAFE demo parameters; not for `main`.
-- Spec: [`docs/BLS_PRIMITIVES.md`](docs/BLS_PRIMITIVES.md)
+- Spec: [`docs/BLS_PRIMITIVES.md`](docs/BLS_PRIMITIVES.md) (primitives in sections 1-12, circuits in section 13)
+- Circuit library: `src/lib/bls/` (Poseidon, bitify, comparators, Jubjub, EdDSA); `Transact` and `MerkleTreeProof` include it instead of circomlib
+- `npm run compile` builds with `--prime bls12381`; `npm run setup:dev` runs a BLS12-381 dev setup
 - Reference implementation: `bls/js`; independent Python check: `bls/py`
 - Parameters: `bls/params/`; known-answer vectors: `bls/vectors/bls-vectors.json`
-- `npm run test:bls` runs both implementations (no circuit build needed; needs Python 3)
+- `npm run test:bls` runs both implementations plus the template tests (needs circom and Python 3, no full build)
+- `npm test` additionally runs the compiled Transact circuits and Groth16 prove/verify (needs compile + setup:dev)
 
 ## Security
 

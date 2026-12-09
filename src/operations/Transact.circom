@@ -25,10 +25,12 @@ pragma circom 2.0.0;
  * It is computed off-chain by the SDK and on-chain by the verifier contract independently.
  */
 
-include "../../node_modules/circomlib/circuits/poseidon.circom";
-include "../../node_modules/circomlib/circuits/eddsaposeidon.circom";
-include "../../node_modules/circomlib/circuits/bitify.circom";
-include "../../node_modules/circomlib/circuits/comparators.circom";
+// BLS12-381 build (branch feature/bls12-381): Poseidon, bit decomposition, comparators and EdDSA come
+// from the BLS12-381 / Jubjub library in src/lib/bls (docs/BLS_PRIMITIVES.md), not circomlib.
+include "../lib/bls/poseidon.circom";
+include "../lib/bls/eddsaposeidon.circom";
+include "../lib/bls/bitify.circom";
+include "../lib/bls/comparators.circom";
 include "../lib/merkle.circom";
 
 template Transact(N, M) {
@@ -40,7 +42,7 @@ template Transact(N, M) {
 
   // ── Private witness: keys ──────────────────────────────────
   signal input token;                   // tokenHash (all inputs/outputs share this)
-  signal input publicKey[2];            // spending public key [x, y] on BabyJubJub
+  signal input publicKey[2];            // spending public key [x, y] on Jubjub
   signal input signature[3];            // EdDSA [R_x, R_y, S]
   signal input nullifyingKey;
 
@@ -115,7 +117,7 @@ template Transact(N, M) {
   // 4. Value conservation: sum(inputs) == sum(outputs)
   // Values are constrained to < 2^120 to prevent modular arithmetic exploits.
   // Shield caps note values at uint120 on-chain; worst-case sum (8 x 2^120)
-  // stays far below the BN254 scalar field (~2^254), so the equality check
+  // stays far below the BLS12-381 scalar field (~2^254.9), so the equality check
   // below holds over the integers, not just mod p.
   component valueInRange[N];
   for (var i = 0; i < N; i++) {
@@ -163,7 +165,7 @@ template Transact(N, M) {
   // 5. Compute the message hash that the EdDSA signature covers.
   // The SDK signs: Poseidon(merkleRoot, boundParamsHash, ...nullifiers, ...commitmentsOut)
   // For shape (N,M), this is Poseidon with 2+N+M inputs.
-  // circomlib Poseidon supports up to 16 inputs via Poseidon(nInputs).
+  // The Poseidon template supports up to 16 inputs via Poseidon(nInputs).
   component msgHash = Poseidon(2 + N + M);
   msgHash.inputs[0] <== merkleRoot;
   msgHash.inputs[1] <== boundParamsHash;

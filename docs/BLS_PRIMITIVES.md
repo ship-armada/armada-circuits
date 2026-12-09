@@ -163,4 +163,63 @@ Verification accepts if and only if:
 ## 12. Open items
 
 - [ ] Port or run the MDS subspace-trail checks for the BLS12-381 widths (§2).
-- [ ] Circuit templates for Jubjub and the 255-bit field (M2) must be checked against `bls-vectors.json`.
+- [x] Circuit templates for Jubjub and the 255-bit field (M2) checked against `bls-vectors.json` (§13).
+
+## 13. Circuits (M2)
+
+`src/lib/bls/` replaces every circomlib include. `Transact` and `MerkleTreeProof` change only their includes (and two comments). The build uses `circom --prime bls12381 --O1`.
+
+| File | Contents | Notes |
+|---|---|---|
+| `poseidon.circom` | `Poseidon(nInputs)` | State held as linear combinations; signals only at S-boxes (x², x⁴, x⁵: 3 constraints per S-box). Constants are generated from `bls/params` into `poseidon_constants.circom` by `bls/scripts/gen-circom-poseidon-constants.js` |
+| `bitify.circom` | `Num2Bits`, `Bits2Num`, `GreaterThanConstBits`, `AliasCheck`, `Num2Bits_strict`, `Bits2Num_strict` | 255-bit field. The constant comparison is a plain MSB-first scan (1 constraint per bit) in place of circomlib's 254-bit `CompConstant` |
+| `comparators.circom` | `IsZero`, `IsEqual`, `ForceEqualIfEnabled` | Field-agnostic |
+| `jubjub.circom` | `JubjubAdd`, `JubjubDbl`, `JubjubCheck`, `JubjubMulFix(n, BASE)`, `JubjubMulAny(n)` | Complete twisted-Edwards addition (a = −1 square, d non-square), so no exceptional cases. Double-and-add, with fixed-base doublings precomputed at compile time |
+| `eddsaposeidon.circom` | `EdDSAPoseidonVerifier` | §4. S < ℓ via `Num2Bits(252)` + `GreaterThanConstBits`; R8 and A constrained on-curve (circomlib does not); 8A ≠ identity; strict 255-bit hm |
+
+**Constraint counts** (`node bls/scripts/r1cs-counts.js`; circom 2.2.3, `--O1`):
+
+| Shape | 1×1 | 1×2 | 1×3 | 2×1 | 2×2 | 2×3 | 3×1 | 3×2 | 3×3 | 4×1 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| BLS12-381 | 12,731 | 13,141 | 13,559 | 17,582 | 18,001 | 18,413 | 22,443 | 22,856 | 23,262 | 27,300 |
+| BN254 (`main`) | 20,250 | 21,076 | 21,934 | 30,449 | 31,308 | 32,148 | 40,682 | 41,523 | 42,339 | 50,899 |
+
+| Shape | 4×2 | 4×3 | 5×1 | 5×2 | 6×1 | 6×2 | 7×1 | 8×1 | 8×4 |
+|---|---|---|---|---|---|---|---|---|---|
+| BLS12-381 | 27,707 | 28,107 | 32,153 | 32,554 | 37,002 | 37,430 | 41,880 | 46,724 | 47,952 |
+| BN254 (`main`) | 51,716 | 52,502 | 61,094 | 61,881 | 71,261 | 72,177 | 81,559 | 91,679 | 94,155 |
+
+**The roughly 2× difference is not the curve.** circomlib's Poseidon materialises its MDS outputs as signals. Under `--O1` those linear constraints stay: `Poseidon(2)` is 243 non-linear + 274 linear under `--O1`, and 240 under `--O2`. The BLS template is 240 + 3 under `--O1`.
+- EdDSA: circomlib's BabyJubJub verifier is 7,383 + 703 (`--O1`, BN254). The Jubjub verifier here is 6,441 + 517, so the simpler double-and-add costs nothing overall.
+- **Benchmarks (M7) must compare like for like:** BN254 compiled with `--O2`, or with this repo's Poseidon template. Comparing against today's `--O1` BN254 artifacts would overstate BLS12-381's advantage.
+
+**Tests:**
+- `tests/bls/circuits.test.js`:
+  - every template against the JS reference (Poseidon for all 16 widths, Jubjub add/double/fixed-base/variable-base, strict-bit aliasing);
+  - EdDSA accepts every valid vector and rejects message, S + ℓ, off-curve R8, wrong key and identity key.
+- `tests/bls/transact-circuit.test.js`:
+  - the 1×2, 2×2, 2×3 and 8×4 vector witnesses satisfy the compiled circuits and produce the expected public signals;
+  - each tampered witness is re-signed and re-committed so it fails *only* at the targeted constraint, and the test asserts the failing template and line: balance, distinct inputs (double spend), nullifier, Merkle membership, output commitment, a 2^120 output balanced by a wrapped value, S + ℓ, wrong signer.
+- `tests/bls/prove.test.js`: Groth16 prove and verify for the same four shapes with the dev zkeys, and rejection of altered public signals.
+
+**circomspect findings accepted:**
+- `<--` in `Num2Bits*`, `IsZero` and `JubjubAdd`: each is constrained immediately after.
+- Division in `JubjubAdd`: the denominators `1 ± d·τ` are non-zero for on-curve inputs. Every `JubjubAdd` input is either a constant multiple of Base8, a doubling of an on-curve-checked point, or an on-curve-checked signal.
+- `Num2Bits` aliasing: used only with n ≤ 252 (values below 2^254 < r are unique). `Bits2Num` is used only inside `Bits2Num_strict`.
+
+**Dev setup:**
+- `scripts/setup-dev.sh` (BLS12-381) reuses the M0 2^17 powers of tau: single random contribution, UNSAFE, sha256 `e4d648b544e70d0c203e7e3631b61393b8f0f008ff77c351e01c3d7eb2ca06ed`, verified with `snarkjs powersoftau verify`.
+- Release artifacts are non-reproducible. The release tarball and `SHA256SUMS` are canonical, as with `v0.1.0-dev`.
+
+**Release `v0.1.0-bls-dev`** (GitHub pre-release, UNSAFE):
+- Built by `scripts/package-release.sh v0.1.0-bls-dev` with the same layout as `v0.1.0-dev`: per shape `main_NxM_js/main_NxM.wasm`, `final.zkey`, `vkey.json` and `main_NxM.r1cs`.
+- `armada-circuits-v0.1.0-bls-dev.tgz` (453 MB): sha256 `ca17925938f7f011628abef573b2d210c52601e2b7797a58b3d8fe747ce0cc08`.
+- `SHA256SUMS`: sha256 `0aac7c7971031e0cbb4188ce702d2a25e17b8c517451ddb4631fb47ead81493b`.
+- zkeys range from 15 MB (1×1) to 81 MB (8×4).
+
+**First proving-time read** (snarkjs 0.7.6 `groth16.fullProve` in Node 22, Apple M3 8 GB, 3 runs). M7 does the full benchmark.
+
+| Shape | 1×2 | 2×2 | 2×3 | 8×4 |
+|---|---|---|---|---|
+| Prove time | 1.5–2.0 s | 2.3–2.6 s | 2.5 s | 5.9–6.3 s |
+| Peak memory | 0.52 GB | 0.57 GB | 0.57 GB | 0.69 GB |

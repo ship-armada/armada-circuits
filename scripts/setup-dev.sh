@@ -29,8 +29,8 @@ POT_POWER=17
 POT_FILE="$PTAU_DIR/pot${POT_POWER}_final.ptau"
 
 if [ ! -f "$POT_FILE" ]; then
-  echo "Phase 1: Powers of Tau (bn128, power ${POT_POWER})..."
-  echo "armada-dev-entropy" | snarkjs powersoftau new bn128 $POT_POWER "$PTAU_DIR/pot${POT_POWER}_0000.ptau"
+  echo "Phase 1: Powers of Tau (bls12381, power ${POT_POWER})..."
+  echo "armada-dev-entropy" | snarkjs powersoftau new bls12381 $POT_POWER "$PTAU_DIR/pot${POT_POWER}_0000.ptau"
   echo "armada-contribution-entropy" | snarkjs powersoftau contribute "$PTAU_DIR/pot${POT_POWER}_0000.ptau" \
     "$PTAU_DIR/pot${POT_POWER}_0001.ptau" --name="dev"
   snarkjs powersoftau prepare phase2 "$PTAU_DIR/pot${POT_POWER}_0001.ptau" \
